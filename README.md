@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SIAKAD API Testing Frontend
 
-## Getting Started
+Frontend modern untuk testing API SIAKAD yang dibangun dengan Rust Actix Web. Menggunakan desain web 2025 dengan warna solid yang lembut dan Google Material Icons.
 
-First, run the development server:
+## Fitur
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- ✅ Testing endpoint Mahasiswa (CRUD) dengan field yang sesuai API
+- ✅ Testing endpoint Mata Kuliah (CRUD)  
+- ✅ Health check API dengan status real-time
+- ✅ UI modern 2025 dengan solid soft colors
+- ✅ Google Material Icons untuk konsistensi visual
+- ✅ Error handling yang comprehensive
+- ✅ Loading states dan feedback visual
+- ✅ Modular component structure
+- ✅ Responsive design untuk semua device
+- ✅ Backdrop blur dan glassmorphism effects
+
+## Struktur Proyek
+
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── layout.tsx         # Root layout
+│   ├── page.tsx           # Dashboard
+│   ├── mahasiswa/         # Mahasiswa testing page
+│   ├── mata-kuliah/       # Mata kuliah testing page
+│   └── health/            # Health check page
+├── components/
+│   ├── layout/            # Layout components
+│   │   ├── Header.tsx
+│   │   ├── Navigation.tsx
+│   │   └── Layout.tsx
+│   ├── testing/           # API testing components
+│   │   ├── MahasiswaTest.tsx
+│   │   ├── MataKuliahTest.tsx
+│   │   └── HealthTest.tsx
+│   └── ui/                # Reusable UI components
+│       ├── Button.tsx
+│       ├── Card.tsx
+│       └── Alert.tsx
+└── lib/
+    └── api/               # API client configuration
+        ├── config.ts      # API types and configuration
+        ├── client.ts      # API client implementation
+        └── index.ts       # Exports
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Cara Cepat (Windows)
+1. Jalankan file `start-dev.bat` di root directory
+2. Buka browser di `http://localhost:3000`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Cara Manual
+1. Install dependencies frontend:
+```bash
+cd actix-fe
+npm install
+```
 
-## Learn More
+2. Pastikan API Rust berjalan di `http://localhost:8080`:
+```bash
+cd actix-api
+cargo run
+```
 
-To learn more about Next.js, take a look at the following resources:
+3. Jalankan development server frontend:
+```bash
+cd actix-fe
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Buka browser di `http://localhost:3000`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API Endpoints
 
-## Deploy on Vercel
+### Mahasiswa
+- `GET /mahasiswa` - Get all mahasiswa
+- `GET /mahasiswa/{id}` - Get mahasiswa by ID
+- `GET /mahasiswa/nim/{nim}` - Get mahasiswa by NIM
+- `POST /mahasiswa` - Create mahasiswa
+- `PUT /mahasiswa/{id}` - Update mahasiswa
+- `DELETE /mahasiswa/{id}` - Delete mahasiswa
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Mata Kuliah
+- `GET /mata-kuliah` - Get all mata kuliah
+- `GET /mata-kuliah/{id}` - Get mata kuliah by ID
+- `GET /mata-kuliah/kode/{kode}` - Get mata kuliah by kode
+- `POST /mata-kuliah` - Create mata kuliah
+- `PUT /mata-kuliah/{id}` - Update mata kuliah
+- `DELETE /mata-kuliah/{id}` - Delete mata kuliah
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Health
+- `GET /health` - API health check
+
+## Teknologi
+
+- **Next.js 15** - React framework dengan App Router
+- **TypeScript** - Type safety dan developer experience
+- **Tailwind CSS 4** - Modern utility-first CSS framework
+- **React 19** - Latest React dengan concurrent features
+- **Google Material Icons** - Konsisten icon system
+- **Inter Font** - Modern typography
+
+## Desain 2025
+
+- **Solid Soft Colors** - Palet warna lembut tanpa gradasi
+- **Glassmorphism** - Backdrop blur dan transparansi
+- **Minimalist Layout** - Clean dan fokus pada konten
+- **Micro-interactions** - Smooth transitions dan hover effects
+- **Accessibility First** - Kontras yang baik dan keyboard navigation
+
+## Konfigurasi
+
+API URL dapat dikonfigurasi melalui environment variable:
+- `NEXT_PUBLIC_API_URL` (default: `http://localhost:8080`)
+
+## Catatan
+
+- Semua file dibatasi maksimal 250 baris
+- Kode dibuat modular dan reusable
+- Error handling yang comprehensive
+- UI yang clean dan user-friendly
